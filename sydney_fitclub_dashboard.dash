@@ -1,0 +1,872 @@
+{
+  "spec_version": 2,
+  "spec_revision": 24,
+  "package_version": "2.24.2",
+  "version": 2,
+  "title": "sydney_fitclub_dashboard",
+  "tabs": [
+    {
+      "tab_id": "tab-0",
+      "title": "",
+      "tiles": [
+        {
+          "tile_id": "chart-e52f70dbad21",
+          "title": "Total Net Revenue (AUD)",
+          "type": "chart",
+          "spec": {
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "width": 400,
+            "height": 200,
+            "padding": 0,
+            "params": [
+              {
+                "name": "__scorecard_reveal",
+                "value": 1
+              },
+              {
+                "name": "__scorecard_pulse",
+                "value": 0
+              }
+            ],
+            "data": {
+              "name": "values"
+            },
+            "transform": [
+              {
+                "calculate": "(isValid(datum['NET_REVENUE_AUD']) && isNumber(datum['NET_REVENUE_AUD'])) ? format(datum['NET_REVENUE_AUD'], ',.0f') : 'N/A'",
+                "as": "bigNumberText"
+              },
+              {
+                "calculate": "(isValid(datum['NET_REVENUE_AUD']) && isNumber(datum['NET_REVENUE_AUD'])) ? format(datum['NET_REVENUE_AUD'], ',.0f') : 'N/A'",
+                "as": "bigNumberFullText"
+              },
+              {
+                "calculate": "'neutral'",
+                "as": "__toneKey"
+              },
+              {
+                "calculate": "!(isValid(datum['NET_REVENUE_AUD']) && isNumber(datum['NET_REVENUE_AUD'])) ? '#5d6a85' : ('#1e252f')",
+                "as": "__numberColor"
+              },
+              {
+                "calculate": "'neutral'",
+                "as": "__chartKey"
+              },
+              {
+                "calculate": "'#3580f2'",
+                "as": "__lineColor"
+              },
+              {
+                "calculate": "'#3580f2'",
+                "as": "__chartColor"
+              }
+            ],
+            "layer": [
+              {
+                "name": "scorecard_number",
+                "transform": [
+                  {
+                    "window": [
+                      {
+                        "op": "row_number",
+                        "as": "__row"
+                      }
+                    ]
+                  },
+                  {
+                    "filter": "datum.__row == 1"
+                  }
+                ],
+                "mark": {
+                  "type": "text",
+                  "align": "center",
+                  "baseline": "middle",
+                  "fontWeight": 550,
+                  "fontSize": {
+                    "expr": "width >= 140 ? 36 : (width >= 90 ? 24 : 14)"
+                  },
+                  "limit": {
+                    "expr": "width - 8"
+                  },
+                  "color": {
+                    "expr": "datum['__numberColor']"
+                  }
+                },
+                "encoding": {
+                  "x": {
+                    "value": {
+                      "expr": "width / 2"
+                    }
+                  },
+                  "y": {
+                    "value": {
+                      "expr": "(height + 28) / 2"
+                    }
+                  },
+                  "text": {
+                    "field": "bigNumberText"
+                  }
+                }
+              }
+            ],
+            "config": {
+              "view": {
+                "stroke": null
+              },
+              "mark": {
+                "tooltip": false
+              }
+            },
+            "usermeta": {
+              "snowflake": {
+                "chartConfig": {
+                  "dataLabels": {
+                    "enabled": false
+                  },
+                  "format": {
+                    "abbreviateNumbers": true
+                  }
+                },
+                "chartType": "scorecard",
+                "scorecardConfig": {
+                  "currentColumn": "NET_REVENUE_AUD",
+                  "labelField": "",
+                  "format": "decimal",
+                  "deltaColorMode": "increasesBetter",
+                  "comparisonMode": "manual",
+                  "prevColumn": "",
+                  "seriesField": "",
+                  "seriesBucketField": "",
+                  "seriesValueField": "",
+                  "abbreviate": false
+                },
+                "fullTextMarks": [
+                  {
+                    "mark": "scorecard_number_marks",
+                    "field": "bigNumberFullText"
+                  }
+                ]
+              }
+            },
+            "title": ""
+          },
+          "datasources": [
+            "ds-chart-e52f70dbad21"
+          ]
+        },
+        {
+          "tile_id": "chart-2db25771f716",
+          "title": "Total Attended Classes",
+          "type": "chart",
+          "spec": {
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "width": 400,
+            "height": 200,
+            "padding": 0,
+            "params": [
+              {
+                "name": "__scorecard_reveal",
+                "value": 1
+              },
+              {
+                "name": "__scorecard_pulse",
+                "value": 0
+              }
+            ],
+            "data": {
+              "name": "values"
+            },
+            "transform": [
+              {
+                "calculate": "(isValid(datum['ATTENDED_CLASSES']) && isNumber(datum['ATTENDED_CLASSES'])) ? (abs(datum['ATTENDED_CLASSES']) >= 1e9 ? format(datum['ATTENDED_CLASSES'] / 1e9, '.0f') + 'B' : abs(datum['ATTENDED_CLASSES']) >= 1e6 ? format(datum['ATTENDED_CLASSES'] / 1e6, '.0f') + 'M' : abs(datum['ATTENDED_CLASSES']) >= 1e3 ? format(datum['ATTENDED_CLASSES'] / 1e3, '.0f') + 'K' : format(datum['ATTENDED_CLASSES'], ',.0f')) : 'N/A'",
+                "as": "bigNumberText"
+              },
+              {
+                "calculate": "(isValid(datum['ATTENDED_CLASSES']) && isNumber(datum['ATTENDED_CLASSES'])) ? format(datum['ATTENDED_CLASSES'], ',.0f') : 'N/A'",
+                "as": "bigNumberFullText"
+              },
+              {
+                "calculate": "'neutral'",
+                "as": "__toneKey"
+              },
+              {
+                "calculate": "!(isValid(datum['ATTENDED_CLASSES']) && isNumber(datum['ATTENDED_CLASSES'])) ? '#5d6a85' : ('#1e252f')",
+                "as": "__numberColor"
+              },
+              {
+                "calculate": "'neutral'",
+                "as": "__chartKey"
+              },
+              {
+                "calculate": "'#3580f2'",
+                "as": "__lineColor"
+              },
+              {
+                "calculate": "'#3580f2'",
+                "as": "__chartColor"
+              }
+            ],
+            "layer": [
+              {
+                "name": "scorecard_number",
+                "transform": [
+                  {
+                    "window": [
+                      {
+                        "op": "row_number",
+                        "as": "__row"
+                      }
+                    ]
+                  },
+                  {
+                    "filter": "datum.__row == 1"
+                  }
+                ],
+                "mark": {
+                  "type": "text",
+                  "align": "center",
+                  "baseline": "middle",
+                  "fontWeight": 550,
+                  "fontSize": {
+                    "expr": "width >= 140 ? 36 : (width >= 90 ? 24 : 14)"
+                  },
+                  "limit": {
+                    "expr": "width - 8"
+                  },
+                  "color": {
+                    "expr": "datum['__numberColor']"
+                  }
+                },
+                "encoding": {
+                  "x": {
+                    "value": {
+                      "expr": "width / 2"
+                    }
+                  },
+                  "y": {
+                    "value": {
+                      "expr": "(height + 28) / 2"
+                    }
+                  },
+                  "text": {
+                    "field": "bigNumberText"
+                  }
+                }
+              }
+            ],
+            "config": {
+              "view": {
+                "stroke": null
+              },
+              "mark": {
+                "tooltip": false
+              }
+            },
+            "usermeta": {
+              "snowflake": {
+                "chartConfig": {
+                  "dataLabels": {
+                    "enabled": false
+                  },
+                  "format": {
+                    "abbreviateNumbers": true
+                  }
+                },
+                "chartType": "scorecard",
+                "scorecardConfig": {
+                  "currentColumn": "ATTENDED_CLASSES",
+                  "labelField": "",
+                  "format": "decimal",
+                  "deltaColorMode": "increasesBetter",
+                  "comparisonMode": "manual",
+                  "prevColumn": "",
+                  "seriesField": "",
+                  "seriesBucketField": "",
+                  "seriesValueField": ""
+                },
+                "fullTextMarks": [
+                  {
+                    "mark": "scorecard_number_marks",
+                    "field": "bigNumberFullText"
+                  }
+                ]
+              }
+            },
+            "title": ""
+          },
+          "datasources": [
+            "ds-chart-2db25771f716"
+          ]
+        },
+        {
+          "tile_id": "chart-0ab297b20269",
+          "title": "Average Wearable Calories Burned",
+          "type": "chart",
+          "spec": {
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "width": 400,
+            "height": 200,
+            "padding": 0,
+            "params": [
+              {
+                "name": "__scorecard_reveal",
+                "value": 1
+              },
+              {
+                "name": "__scorecard_pulse",
+                "value": 0
+              }
+            ],
+            "data": {
+              "name": "values"
+            },
+            "transform": [
+              {
+                "calculate": "(isValid(datum['AVG_CALORIES']) && isNumber(datum['AVG_CALORIES'])) ? (abs(datum['AVG_CALORIES']) >= 1e9 ? format(datum['AVG_CALORIES'] / 1e9, '.0f') + 'B' : abs(datum['AVG_CALORIES']) >= 1e6 ? format(datum['AVG_CALORIES'] / 1e6, '.0f') + 'M' : abs(datum['AVG_CALORIES']) >= 1e3 ? format(datum['AVG_CALORIES'] / 1e3, '.0f') + 'K' : format(datum['AVG_CALORIES'], ',.0f')) : 'N/A'",
+                "as": "bigNumberText"
+              },
+              {
+                "calculate": "(isValid(datum['AVG_CALORIES']) && isNumber(datum['AVG_CALORIES'])) ? format(datum['AVG_CALORIES'], ',.0f') : 'N/A'",
+                "as": "bigNumberFullText"
+              },
+              {
+                "calculate": "'neutral'",
+                "as": "__toneKey"
+              },
+              {
+                "calculate": "!(isValid(datum['AVG_CALORIES']) && isNumber(datum['AVG_CALORIES'])) ? '#5d6a85' : ('#1e252f')",
+                "as": "__numberColor"
+              },
+              {
+                "calculate": "'neutral'",
+                "as": "__chartKey"
+              },
+              {
+                "calculate": "'#3580f2'",
+                "as": "__lineColor"
+              },
+              {
+                "calculate": "'#3580f2'",
+                "as": "__chartColor"
+              }
+            ],
+            "layer": [
+              {
+                "name": "scorecard_number",
+                "transform": [
+                  {
+                    "window": [
+                      {
+                        "op": "row_number",
+                        "as": "__row"
+                      }
+                    ]
+                  },
+                  {
+                    "filter": "datum.__row == 1"
+                  }
+                ],
+                "mark": {
+                  "type": "text",
+                  "align": "center",
+                  "baseline": "middle",
+                  "fontWeight": 550,
+                  "fontSize": {
+                    "expr": "width >= 140 ? 36 : (width >= 90 ? 24 : 14)"
+                  },
+                  "limit": {
+                    "expr": "width - 8"
+                  },
+                  "color": {
+                    "expr": "datum['__numberColor']"
+                  }
+                },
+                "encoding": {
+                  "x": {
+                    "value": {
+                      "expr": "width / 2"
+                    }
+                  },
+                  "y": {
+                    "value": {
+                      "expr": "(height + 28) / 2"
+                    }
+                  },
+                  "text": {
+                    "field": "bigNumberText"
+                  }
+                }
+              }
+            ],
+            "config": {
+              "view": {
+                "stroke": null
+              },
+              "mark": {
+                "tooltip": false
+              }
+            },
+            "usermeta": {
+              "snowflake": {
+                "chartConfig": {
+                  "dataLabels": {
+                    "enabled": false
+                  },
+                  "format": {
+                    "abbreviateNumbers": true
+                  }
+                },
+                "chartType": "scorecard",
+                "scorecardConfig": {
+                  "currentColumn": "AVG_CALORIES",
+                  "labelField": "",
+                  "format": "decimal",
+                  "deltaColorMode": "increasesBetter",
+                  "comparisonMode": "manual",
+                  "prevColumn": "",
+                  "seriesField": "",
+                  "seriesBucketField": "",
+                  "seriesValueField": ""
+                },
+                "fullTextMarks": [
+                  {
+                    "mark": "scorecard_number_marks",
+                    "field": "bigNumberFullText"
+                  }
+                ]
+              }
+            },
+            "title": ""
+          },
+          "datasources": [
+            "ds-chart-0ab297b20269"
+          ]
+        },
+        {
+          "tile_id": "chart-e5055b38c2f2",
+          "title": "Revenue by Sydney Studio Suburb",
+          "type": "chart",
+          "spec": {
+            "mark": "bar",
+            "encoding": {
+              "color": {
+                "field": "STUDIO_SUBURB",
+                "type": "nominal"
+              },
+              "x": {
+                "field": "STUDIO_SUBURB",
+                "type": "nominal",
+                "title": null
+              },
+              "y": {
+                "field": "NET_REVENUE_AUD",
+                "type": "quantitative",
+                "title": null,
+                "aggregate": "sum",
+                "axis": {
+                  "labelExpr": "abs(datum.value) >= 1000 ? format(datum.value, '.3~s') : format(datum.value, '')"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "STUDIO_SUBURB",
+                  "title": null
+                },
+                {
+                  "field": "NET_REVENUE_AUD",
+                  "aggregate": "sum",
+                  "title": null
+                },
+                {
+                  "field": "STUDIO_SUBURB"
+                }
+              ]
+            },
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "sum",
+                    "as": "__barCategoryTotal",
+                    "field": "NET_REVENUE_AUD"
+                  }
+                ],
+                "groupby": [
+                  "STUDIO_SUBURB"
+                ]
+              },
+              {
+                "window": [
+                  {
+                    "op": "dense_rank",
+                    "as": "__barCategoryRank"
+                  }
+                ],
+                "sort": [
+                  {
+                    "field": "__barCategoryTotal",
+                    "order": "descending"
+                  },
+                  {
+                    "field": "STUDIO_SUBURB",
+                    "order": "ascending"
+                  }
+                ]
+              },
+              {
+                "calculate": "datum.__barCategoryRank <= 10 ? datum[\"STUDIO_SUBURB\"] : \"Other\"",
+                "as": "STUDIO_SUBURB"
+              }
+            ],
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "data": {
+              "name": "values"
+            },
+            "title": "",
+            "usermeta": {
+              "snowflake": {
+                "chartConfig": {
+                  "dataLabels": {
+                    "enabled": false
+                  },
+                  "format": {
+                    "abbreviateNumbers": true
+                  }
+                },
+                "chartType": "stacked-bar"
+              }
+            }
+          },
+          "datasources": [
+            "ds-chart-e5055b38c2f2"
+          ]
+        },
+        {
+          "tile_id": "chart-c2cf7c84adc4",
+          "title": "Avg Heart Rate (BPM) by Class Category",
+          "type": "chart",
+          "spec": {
+            "mark": "bar",
+            "encoding": {
+              "color": {
+                "field": "CLASS_CATEGORY",
+                "type": "nominal"
+              },
+              "x": {
+                "field": "CLASS_CATEGORY",
+                "type": "nominal",
+                "title": null
+              },
+              "y": {
+                "field": "AVG_HEART_RATE_BPM",
+                "type": "quantitative",
+                "title": null,
+                "aggregate": "sum",
+                "axis": {
+                  "labelExpr": "abs(datum.value) >= 1000 ? format(datum.value, '.3~s') : format(datum.value, '')"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "CLASS_CATEGORY",
+                  "title": null
+                },
+                {
+                  "field": "AVG_HEART_RATE_BPM",
+                  "aggregate": "sum",
+                  "title": null
+                },
+                {
+                  "field": "CLASS_CATEGORY"
+                }
+              ]
+            },
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "sum",
+                    "as": "__barCategoryTotal",
+                    "field": "AVG_HEART_RATE_BPM"
+                  }
+                ],
+                "groupby": [
+                  "CLASS_CATEGORY"
+                ]
+              },
+              {
+                "window": [
+                  {
+                    "op": "dense_rank",
+                    "as": "__barCategoryRank"
+                  }
+                ],
+                "sort": [
+                  {
+                    "field": "__barCategoryTotal",
+                    "order": "descending"
+                  },
+                  {
+                    "field": "CLASS_CATEGORY",
+                    "order": "ascending"
+                  }
+                ]
+              },
+              {
+                "calculate": "datum.__barCategoryRank <= 10 ? datum[\"CLASS_CATEGORY\"] : \"Other\"",
+                "as": "CLASS_CATEGORY"
+              }
+            ],
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "data": {
+              "name": "values"
+            },
+            "title": "",
+            "usermeta": {
+              "snowflake": {
+                "chartConfig": {
+                  "dataLabels": {
+                    "enabled": false
+                  },
+                  "format": {
+                    "abbreviateNumbers": true
+                  }
+                },
+                "chartType": "stacked-bar"
+              }
+            }
+          },
+          "datasources": [
+            "ds-chart-c2cf7c84adc4"
+          ]
+        },
+        {
+          "tile_id": "chart-921263688437",
+          "title": "Revenue by Payment Method (AUD)",
+          "type": "chart",
+          "spec": {
+            "mark": "bar",
+            "encoding": {
+              "color": {
+                "field": "PAYMENT_METHOD",
+                "type": "nominal"
+              },
+              "x": {
+                "field": "PAYMENT_METHOD",
+                "type": "nominal",
+                "title": null
+              },
+              "y": {
+                "field": "NET_REVENUE_AUD",
+                "type": "quantitative",
+                "title": null,
+                "aggregate": "sum",
+                "axis": {
+                  "labelExpr": "abs(datum.value) >= 1000 ? format(datum.value, '.3~s') : format(datum.value, '')"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "PAYMENT_METHOD",
+                  "title": null
+                },
+                {
+                  "field": "NET_REVENUE_AUD",
+                  "aggregate": "sum",
+                  "title": null
+                },
+                {
+                  "field": "PAYMENT_METHOD"
+                }
+              ]
+            },
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "sum",
+                    "as": "__barCategoryTotal",
+                    "field": "NET_REVENUE_AUD"
+                  }
+                ],
+                "groupby": [
+                  "PAYMENT_METHOD"
+                ]
+              },
+              {
+                "window": [
+                  {
+                    "op": "dense_rank",
+                    "as": "__barCategoryRank"
+                  }
+                ],
+                "sort": [
+                  {
+                    "field": "__barCategoryTotal",
+                    "order": "descending"
+                  },
+                  {
+                    "field": "PAYMENT_METHOD",
+                    "order": "ascending"
+                  }
+                ]
+              },
+              {
+                "calculate": "datum.__barCategoryRank <= 10 ? datum[\"PAYMENT_METHOD\"] : \"Other\"",
+                "as": "PAYMENT_METHOD"
+              }
+            ],
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "data": {
+              "name": "values"
+            },
+            "title": "",
+            "usermeta": {
+              "snowflake": {
+                "chartConfig": {
+                  "dataLabels": {
+                    "enabled": false
+                  },
+                  "format": {
+                    "abbreviateNumbers": true
+                  }
+                },
+                "chartType": "stacked-bar"
+              }
+            }
+          },
+          "datasources": [
+            "ds-chart-921263688437"
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "tab-0": {
+      "meta": {
+        "default": true
+      },
+      "positions": {
+        "chart-e52f70dbad21": {
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2
+        },
+        "chart-2db25771f716": {
+          "x": 4,
+          "y": 0,
+          "w": 4,
+          "h": 2
+        },
+        "chart-0ab297b20269": {
+          "x": 8,
+          "y": 0,
+          "w": 4,
+          "h": 2
+        },
+        "chart-e5055b38c2f2": {
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "h": 3
+        },
+        "chart-c2cf7c84adc4": {
+          "x": 6,
+          "y": 5,
+          "w": 6,
+          "h": 3
+        },
+        "chart-921263688437": {
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "h": 3
+        }
+      }
+    }
+  },
+  "datasources": {
+    "ds-chart-e52f70dbad21": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "NET_REVENUE_AUD",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT ROUND(SUM(amount_paid_aud), 2) AS net_revenue_aud\nFROM SYD_FITCLUB_DB.MARTS.FACT_ATTENDANCE\nWHERE attendance_status <> 'CANCELLED';\n",
+      "filter_bindings": []
+    },
+    "ds-chart-2db25771f716": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "ATTENDED_CLASSES",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT COUNT(*) AS attended_classes\nFROM SYD_FITCLUB_DB.MARTS.FACT_ATTENDANCE\nWHERE attendance_status = 'ATTENDED';\n",
+      "filter_bindings": []
+    },
+    "ds-chart-0ab297b20269": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "AVG_CALORIES",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT ROUND(AVG(clean_calories), 0) AS avg_calories\nFROM (\n    SELECT DISTINCT checkin_id, clean_calories\n    FROM SYD_FITCLUB_DB.CLEAN.CLEAN_CHECKIN_ZONES\n    WHERE clean_calories IS NOT NULL\n);\n",
+      "filter_bindings": []
+    },
+    "ds-chart-e5055b38c2f2": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "STUDIO_SUBURB",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "NET_REVENUE_AUD",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT \n    studio_suburb,\n    SUM(amount_paid_aud) AS net_revenue_aud\nFROM SYD_FITCLUB_DB.MARTS.FACT_ATTENDANCE\nWHERE attendance_status <> 'CANCELLED'\nGROUP BY studio_suburb\nORDER BY net_revenue_aud DESC;\n",
+      "filter_bindings": []
+    },
+    "ds-chart-c2cf7c84adc4": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "CLASS_CATEGORY",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "AVG_HEART_RATE_BPM",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT \n    f.class_category,\n    ROUND(AVG(z.avg_hr), 0) AS avg_heart_rate_bpm\nFROM SYD_FITCLUB_DB.MARTS.FACT_ATTENDANCE f\nINNER JOIN SYD_FITCLUB_DB.CLEAN.CLEAN_CHECKIN_ZONES z\n    ON f.booking_id = z.booking_id\nWHERE f.attendance_status = 'ATTENDED'\nGROUP BY f.class_category\nORDER BY avg_heart_rate_bpm DESC;\n",
+      "filter_bindings": []
+    },
+    "ds-chart-921263688437": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "PAYMENT_METHOD",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "NET_REVENUE_AUD",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT \n    payment_method,\n    SUM(amount_paid_aud) AS net_revenue_aud\nFROM SYD_FITCLUB_DB.MARTS.FACT_ATTENDANCE\nWHERE attendance_status <> 'CANCELLED'\nGROUP BY payment_method\nORDER BY net_revenue_aud DESC;\n",
+      "filter_bindings": []
+    }
+  },
+  "siArtifactId": "2ca63124-12cd-48d7-a821-b7e5a3d75d98",
+  "siArtifactIdempotencyKey": "7ee8d583-8b76-4bb9-9b68-edb117d300ff"
+}
