@@ -1,10 +1,14 @@
 # Sydney FitClub: Cloud-Native ELT Pipeline (GCS + Snowflake)
 
+![Project Cover](img/fitclub-slide-1-cover.gif)
+
 An end-to-end cloud data engineering and analytics pipeline built with **Google Cloud Storage (GCS)** and **Snowflake**. This project ingests daily class bookings, member signups, and nested wearable heart-rate logs for **Sydney FitClub**—a boutique fitness and Muay Thai studio across Sydney (`Surry Hills`, `Bondi`, `Newtown`, `Barangaroo`, and `Chatswood`)—and transforms them into a governed **Star Schema** powering an executive dashboard.
 
 ---
 
 ## Architecture Overview
+
+![Project Diagram](img/fitclub-slide-2-diagram.gif)
 
 ```text
 [ Google Cloud Storage (gs://sydney-fitclub-landing-olivia/) ]
